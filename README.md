@@ -7,7 +7,7 @@
 - 设备：HP OMEN 16-b0xxx 笔记本（Intel UHD + NVIDIA RTX 3050 Ti 双显卡）
 - 系统：Arch Linux（UEFI + systemd-boot + UKI，btrfs 根分区，zram）
 - 桌面：niri 26.04 + Dux Modular Shell（DMS）2.1.2 / Quickshell 0.3.2
-- 其他：fcitx5 中文输入法、kitty 终端、fish shell、VS Code、Godot、Blender、mihomo 系统代理（DMS 本地插件 mihomoProxy）
+- 其他：fcitx5 中文输入法、kitty 终端、fish shell、VS Code、Godot、Blender、mihomo 系统代理（TUN + 国内直连 + DMS 本地插件 mihomoProxy）
 
 ## 文档组织规则
 
@@ -62,6 +62,6 @@
 
 ## 说明
 
-- 文档 `021-网络-配置-系统代理.md` 涉及私有代理节点与本地配置（mihomo）；仓库中已清空节点信息，本地部署时在 `~/.config/mihomo/nodes.yaml` 填写私有节点，不写入仓库
-- DMS bar 代理图标由本地插件 mihomoProxy 提供（仅图标栏位、左键弹出原生面板），源码收录于 021 第 6 节
+- 文档 `021-网络-配置-系统代理.md` 涉及私有代理节点与本地配置（mihomo TUN、国内直连、系统 DNS 与 DMS 本地插件）；仓库中已清空节点信息，本地部署时在 `~/.config/mihomo/nodes.yaml` 填写私有节点，不写入仓库
+- DMS bar 代理图标由本地插件 mihomoProxy 提供（仅图标栏位、左键弹出原生面板），源码收录于 021 第 7 节
 - `AGENT.md` 为文档规则文件，其中包含与目标机器绑定的配置约定，请勿直接套用到其他环境
