@@ -109,7 +109,7 @@ font_family JetBrains Mono
 ```
 
 ```text
-/opt/koreader/  # 单版本应用
+/opt/mihomo/  # 单版本应用
 ```
 
 ## 2. 配置
