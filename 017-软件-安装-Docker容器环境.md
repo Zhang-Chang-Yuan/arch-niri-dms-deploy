@@ -10,7 +10,7 @@ sudo pacman -S --needed docker docker-compose docker-buildx
 ## 2. 配置 Docker 守护进程
 
 ```bash
-# 数据（镜像、容器、卷、日志）默认存放在系统盘 /var/lib/docker（根分区剩余约 466GB，足够使用），不使用数据盘 /data；
+# 数据默认存放在系统盘（Docker Root Dir 为 /var/lib/docker，镜像内容由 containerd 存在 /var/lib/containerd；根分区剩余约 466GB，足够使用），不使用数据盘 /data；
 # json-file 日志单文件 50MB、保留 3 份；
 # 容器 DNS 使用国内解析，查询经宿主 TUN 由 mihomo 劫持为 fake-ip（容器访问境外走代理、国内直连）；
 # 守护进程拉取/推送镜像经 mihomo 混合端口 127.0.0.1:7890（需系统代理开启），本地与局域网直连；
@@ -35,14 +35,35 @@ sudo tee /etc/docker/daemon.json >/dev/null <<'EOF'
 EOF
 ```
 
-## 3. 配置当前用户 docker 组
+## 3. 配置网络在线等待
+
+```bash
+# Docker 依赖 network-online.target；eno1 未接线时 systemd-networkd-wait-online 默认等待全部网卡并超时 120 秒，
+# 会阻塞 docker.service 启动并留下 failed 单元；将 eno1 设为不要求在线（仅 wlan0 参与等待）
+[ -f /etc/systemd/network/20-ethernet.network ] && sudo cp -n /etc/systemd/network/20-ethernet.network /etc/systemd/network/20-ethernet.network.bak
+sudo mkdir -p /etc/systemd/network/20-ethernet.network.d
+[ -f /etc/systemd/network/20-ethernet.network.d/10-not-required-online.conf ] && sudo cp -n /etc/systemd/network/20-ethernet.network.d/10-not-required-online.conf /etc/systemd/network/20-ethernet.network.d/10-not-required-online.conf.bak
+sudo tee /etc/systemd/network/20-ethernet.network.d/10-not-required-online.conf >/dev/null <<'EOF'
+##############################
+# 网络：eno1 未接线时不参与 network-online 等待，避免 systemd-networkd-wait-online 超时阻塞 docker 等依赖 network-online.target 的服务
+##############################
+[Link]
+RequiredForOnline=no
+EOF
+# networkctl 重载会清空 mihomo 的 TUN 路由规则，需重启 mihomo 恢复（见 022 第 3 节）
+sudo networkctl reload
+systemctl --user restart mihomo.service
+sudo systemctl restart systemd-networkd-wait-online.service
+```
+
+## 4. 配置当前用户 docker 组
 
 ```bash
 # docker 组等价于 root 权限；仅加入当前用户，重新登录后生效
 sudo usermod -aG docker orin
 ```
 
-## 4. 启动 Docker 服务
+## 5. 启动 Docker 服务
 
 ```bash
 # 系统代理为用户级服务（登录后运行），镜像拉取与容器联网依赖 mihomo 代理/TUN

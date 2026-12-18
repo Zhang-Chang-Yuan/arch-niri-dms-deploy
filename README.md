@@ -7,7 +7,7 @@
 - 设备：HP OMEN 16-b0xxx 笔记本（Intel UHD + NVIDIA RTX 3050 Ti 双显卡）
 - 系统：Arch Linux（UEFI + systemd-boot + UKI，btrfs 根分区，zram）
 - 桌面：niri 26.04 + Dux Modular Shell（DMS）2.1.2 / Quickshell 0.3.2
-- 其他：fcitx5 中文输入法、kitty 终端、fish shell、VS Code、Godot、Blender、mihomo 系统代理（TUN + 国内直连 + DMS 本地插件 mihomoProxy）、蓝牙/代理开关状态跨重启记录
+- 其他：fcitx5 中文输入法、kitty 终端、fish shell、VS Code、Godot、Blender、mihomo 系统代理（TUN + 国内直连 + DMS 本地插件 mihomoProxy）、蓝牙/代理开关状态跨重启记录、Docker 容器环境（系统盘数据目录、镜像拉取走代理、容器经 TUN 分流）
 
 ## 文档组织规则
 
@@ -67,4 +67,5 @@
 - DMS bar 代理图标由本地插件 mihomoProxy 提供（仅图标栏位、左键弹出原生面板），源码收录于 022 第 7 节
 - 蓝牙与代理开关状态由 DMS 本地插件状态文件记录并在登录后恢复（蓝牙见 006 第 6 节、代理见 022 第 5/7 节）；蓝牙启动不自动上电，代理由 mihomo 服务启动后恢复
 - 数据盘（当前挂载点 `/data`）仅存放用户自行管理的定档数据；部署文档中的应用、镜像、容器、缓存、日志等运行数据均存放在系统盘，不写入或改动 `/data`（规则见 AGENT 1.8）
+- Docker 容器环境见 017：数据存放在系统盘（Docker Root Dir `/var/lib/docker`，containerd 内容 `/var/lib/containerd`）；镜像拉取经 mihomo 代理，容器 DNS/出站经宿主 TUN 由 mihomo 规则分流；eno1 设为不参与 network-online 等待以避免阻塞 docker 启动
 - `AGENT.md` 为文档规则文件，其中包含与目标机器绑定的配置约定，请勿直接套用到其他环境
