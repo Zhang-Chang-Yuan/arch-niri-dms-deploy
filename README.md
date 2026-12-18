@@ -31,20 +31,21 @@
 | 007 | 硬件/配置 | 数据盘格式化与挂载 |
 | 008 | 桌面/安装 | DMS桌面环境安装 |
 | 009 | 桌面/安装 | 中文输入法 |
-| 010 | 桌面/排错 | greeter首次启动非中文 |
-| 011 | 软件/安装 | 基础开发工具 |
-| 012 | 软件/安装 | DeepSeekHarness |
-| 013 | 软件/安装 | Firefox与默认浏览器 |
-| 014 | 软件/安装 | VSCode与默认编辑器 |
-| 015 | 软件/安装 | Godot3与4 |
-| 016 | 软件/安装 | Blender5.2与4.5 |
-| 017 | 软件/安装 | Docker容器环境 |
-| 018 | 软件/安装 | 阅读器 |
-| 019 | 软件/配置 | kitty终端 |
-| 020 | 软件/配置 | Git用户名与SSH密钥 |
-| 021 | 软件/配置 | GitHubCLI登录授权 |
-| 022 | 软件/配置 | GitHubSSH公钥与协议 |
-| 023 | 网络/配置 | 系统代理 |
+| 010 | 桌面/配置 | 动漫壁纸与主题色 |
+| 011 | 桌面/排错 | greeter首次启动非中文 |
+| 012 | 软件/安装 | 基础开发工具 |
+| 013 | 软件/安装 | DeepSeekHarness |
+| 014 | 软件/安装 | Firefox与默认浏览器 |
+| 015 | 软件/安装 | VSCode与默认编辑器 |
+| 016 | 软件/安装 | Godot3与4 |
+| 017 | 软件/安装 | Blender5.2与4.5 |
+| 018 | 软件/安装 | Docker容器环境 |
+| 019 | 软件/安装 | 阅读器 |
+| 020 | 软件/配置 | kitty终端 |
+| 021 | 软件/配置 | Git用户名与SSH密钥 |
+| 022 | 软件/配置 | GitHubCLI登录授权 |
+| 023 | 软件/配置 | GitHubSSH公钥与协议 |
+| 024 | 网络/配置 | 系统代理 |
 
 ## 使用方式
 
@@ -64,10 +65,10 @@
 
 ## 说明
 
-- 文档 `023-网络-配置-系统代理.md` 涉及私有代理节点与本地配置（mihomo TUN、国内直连、系统 DNS 与 DMS 本地插件）；仓库中已清空节点信息，本地部署时在 `~/.config/mihomo/nodes.yaml` 填写私有节点，不写入仓库
-- DMS bar 代理图标由本地插件 mihomoProxy 提供（仅图标栏位、左键弹出原生面板），源码收录于 023 第 7 节
-- 蓝牙与代理开关状态由 DMS 本地插件状态文件记录并在登录后恢复（蓝牙见 006 第 6 节、代理见 023 第 5/7 节）；蓝牙启动不自动上电，代理由 mihomo 服务启动后恢复
+- 文档 `024-网络-配置-系统代理.md` 涉及私有代理节点与本地配置（mihomo TUN、国内直连、系统 DNS 与 DMS 本地插件）；仓库中已清空节点信息，本地部署时在 `~/.config/mihomo/nodes.yaml` 填写私有节点，不写入仓库
+- DMS bar 代理图标由本地插件 mihomoProxy 提供（仅图标栏位、左键弹出原生面板），源码收录于 024 第 7 节
+- 蓝牙与代理开关状态由 DMS 本地插件状态文件记录并在登录后恢复（蓝牙见 006 第 6 节、代理见 024 第 5/7 节）；蓝牙启动不自动上电，代理由 mihomo 服务启动后恢复
 - 数据盘（当前挂载点 `/data`）仅存放用户自行管理的定档数据；部署文档中的应用、镜像、容器、缓存、日志等运行数据均存放在系统盘，不写入或改动 `/data`（规则见 AGENT 1.8）
-- Docker 容器环境见 017：数据存放在系统盘（Docker Root Dir `/var/lib/docker`，containerd 内容 `/var/lib/containerd`）；镜像拉取经 mihomo 代理，容器 DNS/出站经宿主 TUN 由 mihomo 规则分流；eno1 设为不参与 network-online 等待以避免阻塞 docker 启动；Docker 保持仅 root 控制（当前用户不加入 docker 组、不改 socket 属组，`docker`/`docker compose` 统一通过 `sudo` 执行）
-- 阅读器 Readest 见 018：Arch `extra` 单包（自带 CEF、`com.bilingify.readest.desktop` 与 `readest` 图标；Linux 版经 XWayland 运行）；在用户级以相同 desktop ID 覆盖包内入口，补 `Exec=readest %U` 与文件 MIME，避免启动器出现重复入口；EPUB/PDF/MOBI/AZW3/FB2/CBZ 默认关联 Readest（`com.bilingify.readest.desktop`），TXT/Markdown/HTML 保留 VS Code/Firefox 默认；PDF 为 PDF.js 基础阅读，不支持 DjVu/CBR/可填写表单与写回 PDF 批注
+- Docker 容器环境见 018：数据存放在系统盘（Docker Root Dir `/var/lib/docker`，containerd 内容 `/var/lib/containerd`）；镜像拉取经 mihomo 代理，容器 DNS/出站经宿主 TUN 由 mihomo 规则分流；eno1 设为不参与 network-online 等待以避免阻塞 docker 启动；Docker 保持仅 root 控制（当前用户不加入 docker 组、不改 socket 属组，`docker`/`docker compose` 统一通过 `sudo` 执行）
+- 阅读器 Readest 见 019：Arch `extra` 单包（自带 CEF、`com.bilingify.readest.desktop` 与 `readest` 图标；Linux 版经 XWayland 运行）；在用户级以相同 desktop ID 覆盖包内入口，补 `Exec=readest %U` 与文件 MIME，避免启动器出现重复入口；EPUB/PDF/MOBI/AZW3/FB2/CBZ 默认关联 Readest（`com.bilingify.readest.desktop`），TXT/Markdown/HTML 保留 VS Code/Firefox 默认；PDF 为 PDF.js 基础阅读，不支持 DjVu/CBR/可填写表单与写回 PDF 批注
 - `AGENT.md` 为文档规则文件，其中包含与目标机器绑定的配置约定，请勿直接套用到其他环境
