@@ -67,5 +67,5 @@
 - DMS bar 代理图标由本地插件 mihomoProxy 提供（仅图标栏位、左键弹出原生面板），源码收录于 022 第 7 节
 - 蓝牙与代理开关状态由 DMS 本地插件状态文件记录并在登录后恢复（蓝牙见 006 第 6 节、代理见 022 第 5/7 节）；蓝牙启动不自动上电，代理由 mihomo 服务启动后恢复
 - 数据盘（当前挂载点 `/data`）仅存放用户自行管理的定档数据；部署文档中的应用、镜像、容器、缓存、日志等运行数据均存放在系统盘，不写入或改动 `/data`（规则见 AGENT 1.8）
-- Docker 容器环境见 017：数据存放在系统盘（Docker Root Dir `/var/lib/docker`，containerd 内容 `/var/lib/containerd`）；镜像拉取经 mihomo 代理，容器 DNS/出站经宿主 TUN 由 mihomo 规则分流；eno1 设为不参与 network-online 等待以避免阻塞 docker 启动；单用户个人电脑直接使用 `docker.socket` 属组 `orin`（不依赖 docker 组，当前会话无需重新登录即可免 sudo 使用）
+- Docker 容器环境见 017：数据存放在系统盘（Docker Root Dir `/var/lib/docker`，containerd 内容 `/var/lib/containerd`）；镜像拉取经 mihomo 代理，容器 DNS/出站经宿主 TUN 由 mihomo 规则分流；eno1 设为不参与 network-online 等待以避免阻塞 docker 启动；Docker 保持仅 root 控制（当前用户不加入 docker 组、不改 socket 属组，`docker`/`docker compose` 统一通过 `sudo` 执行）
 - `AGENT.md` 为文档规则文件，其中包含与目标机器绑定的配置约定，请勿直接套用到其他环境

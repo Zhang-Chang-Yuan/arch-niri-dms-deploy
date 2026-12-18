@@ -56,20 +56,14 @@ systemctl --user restart mihomo.service
 sudo systemctl restart systemd-networkd-wait-online.service
 ```
 
-## 4. 配置当前用户免 sudo 使用 docker
+## 4. 配置 docker 仅 root 控制
 
 ```bash
-# 本机为单用户个人电脑：将 docker.socket 属组设为当前用户主组 orin，当前会话无需重新登录即可免 sudo 使用 docker（等价 root 权限）；
-# 不使用 docker 组，避免必须重新登录才生效
-sudo mkdir -p /etc/systemd/system/docker.socket.d
-[ -f /etc/systemd/system/docker.socket.d/10-socket-group.conf ] && sudo cp -n /etc/systemd/system/docker.socket.d/10-socket-group.conf /etc/systemd/system/docker.socket.d/10-socket-group.conf.bak
-sudo tee /etc/systemd/system/docker.socket.d/10-socket-group.conf >/dev/null <<'EOF'
-##############################
-# Docker：单用户个人电脑，socket 属组设为当前用户主组 orin，免 sudo 使用且当前会话无需重新登录（等价 root 权限）
-##############################
-[Socket]
-SocketGroup=orin
-EOF
+# Docker 保持仅 root 控制：当前用户不加入 docker 组，也不修改 docker.socket 属组；docker / docker compose 统一通过 sudo 执行
+# 若曾加入 docker 组或自定义过 socket 属组，先恢复默认（仅 root 可访问 socket）
+sudo gpasswd -d orin docker 2>/dev/null || true
+sudo rm -f /etc/systemd/system/docker.socket.d/10-socket-group.conf
+sudo rmdir /etc/systemd/system/docker.socket.d 2>/dev/null || true
 sudo systemctl daemon-reload
 sudo systemctl restart docker.socket docker.service
 ```
@@ -77,6 +71,7 @@ sudo systemctl restart docker.socket docker.service
 ## 5. 启动 Docker 服务
 
 ```bash
+# 当前用户不加入 docker 组：docker / docker compose / docker buildx 命令统一通过 sudo 执行；
 # 系统代理为用户级服务（登录后运行），镜像拉取与容器联网依赖 mihomo 代理/TUN
 sudo systemctl enable --now docker.service
 sudo systemctl restart docker.service

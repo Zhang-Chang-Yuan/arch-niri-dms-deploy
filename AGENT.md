@@ -129,3 +129,7 @@ font_family JetBrains Mono
 ### 2.2 github proxy
 
 https://github.com/ -> https://gh-proxy.com/
+
+### 2.3 Docker 权限
+
+Docker 保持仅 root 控制：当前用户不加入 `docker` 组，也不修改 `docker.socket` 的属组；`docker`、`docker compose`、`docker buildx` 等命令统一通过 `sudo` 执行（当前用户拥有 sudo 权限）。
