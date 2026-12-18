@@ -56,11 +56,22 @@ systemctl --user restart mihomo.service
 sudo systemctl restart systemd-networkd-wait-online.service
 ```
 
-## 4. 配置当前用户 docker 组
+## 4. 配置当前用户免 sudo 使用 docker
 
 ```bash
-# docker 组等价于 root 权限；仅加入当前用户，重新登录后生效
-sudo usermod -aG docker orin
+# 本机为单用户个人电脑：将 docker.socket 属组设为当前用户主组 orin，当前会话无需重新登录即可免 sudo 使用 docker（等价 root 权限）；
+# 不使用 docker 组，避免必须重新登录才生效
+sudo mkdir -p /etc/systemd/system/docker.socket.d
+[ -f /etc/systemd/system/docker.socket.d/10-socket-group.conf ] && sudo cp -n /etc/systemd/system/docker.socket.d/10-socket-group.conf /etc/systemd/system/docker.socket.d/10-socket-group.conf.bak
+sudo tee /etc/systemd/system/docker.socket.d/10-socket-group.conf >/dev/null <<'EOF'
+##############################
+# Docker：单用户个人电脑，socket 属组设为当前用户主组 orin，免 sudo 使用且当前会话无需重新登录（等价 root 权限）
+##############################
+[Socket]
+SocketGroup=orin
+EOF
+sudo systemctl daemon-reload
+sudo systemctl restart docker.socket docker.service
 ```
 
 ## 5. 启动 Docker 服务
