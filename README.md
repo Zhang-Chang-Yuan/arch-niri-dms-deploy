@@ -7,7 +7,7 @@
 - 设备：HP OMEN 16-b0xxx 笔记本（Intel UHD + NVIDIA RTX 3050 Ti 双显卡）
 - 系统：Arch Linux（UEFI + systemd-boot + UKI，btrfs 根分区，zram）
 - 桌面：niri 26.04 + Dux Modular Shell（DMS）2.1.2 / Quickshell 0.3.2
-- 其他：fcitx5 中文输入法、kitty 终端、fish shell、VS Code、Godot、Blender、mihomo 系统代理（TUN + 国内直连 + DMS 本地插件 mihomoProxy）、蓝牙/代理开关状态跨重启记录、Docker 容器环境（系统盘数据目录、镜像拉取走代理、容器经 TUN 分流）、Readest 阅读器、动漫壁纸与动态主题色（Wallhaven 动漫图库 + DMS 原生轮播 + Matugen）
+- 其他：fcitx5 中文输入法、kitty 终端、fish shell、VS Code、Godot、Blender、mihomo 系统代理（TUN + 国内直连 + DMS 本地插件 mihomoProxy）、蓝牙/代理开关状态跨重启记录、Docker 容器环境（系统盘数据目录、镜像拉取走代理、容器经 TUN 分流）、Readest 阅读器、动漫壁纸与动态主题色（Wallhaven 4K 动漫图库 + 手动精品池 + DMS 原生轮播 + Matugen）
 
 ## 文档组织规则
 
@@ -71,5 +71,5 @@
 - 数据盘（当前挂载点 `/data`）仅存放用户自行管理的定档数据；部署文档中的应用、镜像、容器、缓存、日志等运行数据均存放在系统盘，不写入或改动 `/data`（规则见 AGENT 1.8）
 - Docker 容器环境见 018：数据存放在系统盘（Docker Root Dir `/var/lib/docker`，containerd 内容 `/var/lib/containerd`）；镜像拉取经 mihomo 代理，容器 DNS/出站经宿主 TUN 由 mihomo 规则分流；eno1 设为不参与 network-online 等待以避免阻塞 docker 启动；Docker 保持仅 root 控制（当前用户不加入 docker 组、不改 socket 属组，`docker`/`docker compose` 统一通过 `sudo` 执行）
 - 阅读器 Readest 见 019：Arch `extra` 单包（自带 CEF、`com.bilingify.readest.desktop` 与 `readest` 图标；Linux 版经 XWayland 运行）；在用户级以相同 desktop ID 覆盖包内入口，补 `Exec=readest %U` 与文件 MIME，避免启动器出现重复入口；EPUB/PDF/MOBI/AZW3/FB2/CBZ 默认关联 Readest（`com.bilingify.readest.desktop`），TXT/Markdown/HTML 保留 VS Code/Firefox 默认；PDF 为 PDF.js 基础阅读，不支持 DjVu/CBR/可填写表单与写回 PDF 批注
-- 动漫壁纸与主题色见 011：DMS 原生轮播使用 Wallhaven SFW 动漫图库（仅 Anime 分类、16:9、≥1920x1080；本地目录 `~/.local/share/wallpapers/anime`，首批 24 张，systemd 用户定时器每周补充最多 8 张），每 30 分钟随机切换、全屏/锁屏自动暂停；主题色由 Matugen 按当前壁纸生成（动态主题 `scheme-expressive`、深色界面，同步 kitty/GTK/Firefox/VS Code/fcitx5/niri 模板）；手动切换用 `dms ipc call wallpaper next`/`prev`
+- 动漫壁纸与主题色见 011：自动池为 Wallhaven 4K SFW 动漫收藏榜（仅 Anime 分类、16:9、3840x2160–5120x2880、≤16MB、收藏数降序随机页；本地目录 `~/.local/share/wallpapers/anime`，首批 24 张，systemd 用户定时器每周补充最多 8 张）；手动精品池为 `~/.local/share/wallpapers/anime-favorites`（Pixiv/Zerochan/Anime-Pictures 等自选 4K+ 16:9 图）；DMS 以 `~/.local/share/wallpapers` 为轮播目录递归随机切换（30 分钟、全屏/锁屏自动暂停）；主题色由 Matugen 按当前壁纸生成（动态主题 `scheme-expressive`、深色界面，同步 kitty/GTK/Firefox/VS Code/fcitx5/niri 模板）；手动切换用 `dms ipc call wallpaper next`/`prev`
 - `AGENT.md` 为文档规则文件，其中包含与目标机器绑定的配置约定，请勿直接套用到其他环境
