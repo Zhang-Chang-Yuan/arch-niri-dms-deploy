@@ -50,7 +50,7 @@ sudo tee /etc/systemd/network/20-ethernet.network.d/10-not-required-online.conf 
 [Link]
 RequiredForOnline=no
 EOF
-# networkctl 重载会清空 mihomo 的 TUN 路由规则，需重启 mihomo 恢复（见 022 第 3 节）
+# networkctl 重载会清空 mihomo 的 TUN 路由规则，需重启 mihomo 恢复（见 023 第 3 节）
 sudo networkctl reload
 systemctl --user restart mihomo.service
 sudo systemctl restart systemd-networkd-wait-online.service
