@@ -7,7 +7,7 @@
 - 设备：HP OMEN 16-b0xxx 笔记本（Intel UHD + NVIDIA RTX 3050 Ti 双显卡）
 - 系统：Arch Linux（UEFI + systemd-boot + UKI，btrfs 根分区，zram）
 - 桌面：niri 26.04 + Dux Modular Shell（DMS）2.1.2 / Quickshell 0.3.2
-- 其他：fcitx5 中文输入法、kitty 终端、fish shell、VS Code、Godot、Blender、mihomo 系统代理（TUN + 国内直连 + DMS 本地插件 mihomoProxy）、蓝牙/代理开关状态跨重启记录、Docker 容器环境（系统盘数据目录、镜像拉取走代理、容器经 TUN 分流）、Readest 阅读器、动漫壁纸与动态主题色（Wallhaven 4K 动漫图库 + 手动精品池 + DMS 原生轮播 + Matugen）、启动器无用图标隐藏（Qt V4L2、Fcitx 迁移向导、键盘布局查看器、OpenJDK Console/Shell）、JDK 8/11/21/25、Maven（阿里云 Central 镜像）、IntelliJ IDEA OSS
+- 其他：fcitx5 中文输入法、kitty 终端、fish shell、VS Code、Godot、Blender、mihomo 系统代理（TUN + 国内直连 + DMS 本地插件 mihomoProxy）、蓝牙/代理开关状态跨重启记录、Docker 容器环境（系统盘数据目录、镜像拉取走代理、容器经 TUN 分流）、Readest 阅读器、动漫壁纸与动态主题色（Wallhaven 4K 动漫图库 + 手动精品池 + DMS 原生轮播 + Matugen）、启动器无用图标隐藏（Qt V4L2、Fcitx 迁移向导、键盘布局查看器、OpenJDK Console/Shell）、JDK 8/11/21/25、Maven（阿里云 Central 镜像）、IntelliJ IDEA Ultimate、DataGrip（均为 JetBrains 官网安装包 + ja-netfilter 激活）
 
 ## 文档组织规则
 
@@ -43,11 +43,12 @@
 | 019 | 软件/安装 | Docker容器环境 |
 | 020 | 软件/安装 | 阅读器 |
 | 021 | 软件/安装 | IntelliJIDEA |
-| 022 | 软件/配置 | kitty终端 |
-| 023 | 软件/配置 | Git用户名与SSH密钥 |
-| 024 | 软件/配置 | GitHubCLI登录授权 |
-| 025 | 软件/配置 | GitHubSSH公钥与协议 |
-| 026 | 网络/配置 | 系统代理 |
+| 022 | 软件/安装 | DataGrip |
+| 023 | 软件/配置 | kitty终端 |
+| 024 | 软件/配置 | Git用户名与SSH密钥 |
+| 025 | 软件/配置 | GitHubCLI登录授权 |
+| 026 | 软件/配置 | GitHubSSH公钥与协议 |
+| 027 | 网络/配置 | 系统代理 |
 
 ## 使用方式
 
@@ -67,14 +68,15 @@
 
 ## 说明
 
-- 文档 `026-网络-配置-系统代理.md` 涉及私有代理节点与本地配置（mihomo TUN、国内直连、系统 DNS 与 DMS 本地插件）；仓库中已清空节点信息，本地部署时在 `~/.config/mihomo/nodes.yaml` 填写私有节点，不写入仓库
-- DMS bar 代理图标由本地插件 mihomoProxy 提供（仅图标栏位、左键弹出原生面板），源码收录于 026 第 7 节
-- 蓝牙与代理开关状态由 DMS 本地插件状态文件记录并在登录后恢复（蓝牙见 007 第 6 节、代理见 026 第 5/7 节）；蓝牙启动不自动上电，代理由 mihomo 服务启动后恢复
+- 文档 `027-网络-配置-系统代理.md` 涉及私有代理节点与本地配置（mihomo TUN、国内直连、系统 DNS 与 DMS 本地插件）；仓库中已清空节点信息，本地部署时在 `~/.config/mihomo/nodes.yaml` 填写私有节点，不写入仓库
+- DMS bar 代理图标由本地插件 mihomoProxy 提供（仅图标栏位、左键弹出原生面板），源码收录于 027 第 7 节
+- 蓝牙与代理开关状态由 DMS 本地插件状态文件记录并在登录后恢复（蓝牙见 007 第 6 节、代理见 027 第 5/7 节）；蓝牙启动不自动上电，代理由 mihomo 服务启动后恢复
 - 数据盘（当前挂载点 `/data`）仅存放用户自行管理的定档数据；部署文档中的应用、镜像、容器、缓存、日志等运行数据均存放在系统盘，不写入或改动 `/data`（规则见 AGENT 1.8）
 - Docker 容器环境见 019：数据存放在系统盘（Docker Root Dir `/var/lib/docker`，containerd 内容 `/var/lib/containerd`）；镜像拉取经 mihomo 代理，容器 DNS/出站经宿主 TUN 由 mihomo 规则分流；eno1 设为不参与 network-online 等待以避免阻塞 docker 启动；Docker 保持仅 root 控制（当前用户不加入 docker 组、不改 socket 属组，`docker`/`docker compose` 统一通过 `sudo` 执行）
 - 阅读器 Readest 见 020：Arch `extra` 单包（自带 CEF、`com.bilingify.readest.desktop` 与 `readest` 图标；Linux 版经 XWayland 运行）；在用户级以相同 desktop ID 覆盖包内入口，补 `Exec=readest %U` 与文件 MIME，避免启动器出现重复入口；EPUB/PDF/MOBI/AZW3/FB2/CBZ 默认关联 Readest（`com.bilingify.readest.desktop`），TXT/Markdown/HTML 保留 VS Code/Firefox 默认；PDF 为 PDF.js 基础阅读，不支持 DjVu/CBR/可填写表单与写回 PDF 批注
 - 动漫壁纸与主题色见 011：自动池为 Wallhaven 4K SFW 动漫收藏榜（仅 Anime 分类、16:9、3840x2160–5120x2880、≤16MB、收藏数降序随机页；本地目录 `~/.local/share/wallpapers/anime`，首批 24 张，systemd 用户定时器每周补充最多 8 张）；手动精品池为 `~/.local/share/wallpapers/anime-favorites`（Pixiv/Zerochan/Anime-Pictures 等自选 4K+ 16:9 图）；DMS 以 `~/.local/share/wallpapers` 为轮播目录递归随机切换（30 分钟、全屏/锁屏自动暂停）；主题色由 Matugen 按当前壁纸主色生成（`matugenSourceMode=dominant` 取 matugen 默认大面积主色；配色 `scheme-vibrant` 保留源色相并提高饱和度（更鲜艳；灰/白等中性主色可能偏蓝），避免 expressive 的色相旋转；深色界面，同步 kitty/GTK/Firefox/VS Code/fcitx5/niri 模板）；手动切换用 `dms ipc call wallpaper next`/`prev`
 - 启动器无用图标隐藏见 012：在 `~/.local/share/applications/` 写入同 desktop ID 覆盖并设 `NoDisplay=true`，隐藏 `qv4l2`/`qvidcap`（v4l-utils 的 Qt V4L2 工具）、Fcitx 5 迁移向导与键盘布局查看器（fcitx5-configtool）及 OpenJDK 11/21/25 的 `jconsole`/`jshell`（JDK 8 无桌面入口；`java-java*-openjdk.desktop` 包内已 `NoDisplay=true` 并保留 jar 关联）；不卸载 `v4l-utils`/`fcitx5-configtool`/JDK、不改系统 desktop 文件；恢复显示见 012 第 4 节
 - JDK 与 Maven 见 002：Arch 官方 OpenJDK 8/11/21/25 四版本并存，默认 JDK 21（`archlinux-java`）；Maven 3.10.2 使用系统默认 JDK，`~/.m2/settings.xml` 配置阿里云 Central 镜像并经本机 mihomo 代理 `127.0.0.1:7890` 访问（Java/Maven 不读取环境变量代理）
-- IntelliJ IDEA 见 021：Arch 官方 `extra` 的 `intellij-idea-oss 2026.3.1`（OSS/Community 最新版，提供 `intellij-idea-community-edition`；内置 JBR，自带 `/usr/bin/idea`、`idea.desktop` 与图标，依赖 JDK 21）；未安装中文语言包；项目 SDK 可选 8/11/21/25，Maven 可用内置或系统 `/usr/bin/mvn`；首次启动有 Data Sharing 选择
+- IntelliJ IDEA Ultimate 见 021：先卸载 Arch 官方 `extra` 的 `intellij-idea-oss`，改用 JetBrains 官网安装包 `idea-2026.3.2.tar.gz`（IU 263.9005.84，内置 JBR 25，不依赖系统 JDK）平铺安装于 `/opt/intellij-idea`；启动命令 `/usr/local/bin/idea`，用户级 `~/.local/share/applications/idea.desktop` 与 hicolor 图标；激活使用 GitHub `liyangxu1/keyrun` 方案（`ja-netfilter` 2025.3.0 安装于 `/opt/ja-netfilter`，预生成 `idea.key` 与 `-javaagent` 配置写入 `~/.config/JetBrains/IntelliJIdea2026.3` 的 `idea64.vmoptions` 与 `jetbrains_client64.vmoptions`）；首次启动已选中文（简体）语言包与中国大陆区域；项目 SDK 可选 8/11/21/25，Maven 可用内置或系统 `/usr/bin/mvn`
+- DataGrip 见 022：JetBrains 官网安装包 `datagrip-2026.3.2.tar.gz`（DB-263.9005.88，内置 JBR 25，不依赖系统 JDK）平铺安装于 `/opt/datagrip`；启动命令 `/usr/local/bin/datagrip`，用户级 `~/.local/share/applications/datagrip.desktop` 与 hicolor 图标；激活复用 021 的 `/opt/ja-netfilter` 与 keyrun 方案，预生成 `datagrip.key`（产品码 DB，许可证 ID 4560DA3DC0）与 `-javaagent` 配置写入 `~/.config/JetBrains/DataGrip2026.3` 的 `datagrip64.vmoptions` 与 `jetbrains_client64.vmoptions`；本机界面为中文（简体）
 - `AGENT.md` 为文档规则文件，其中包含与目标机器绑定的配置约定，请勿直接套用到其他环境
